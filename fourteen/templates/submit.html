@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 style="margin-top:0;">Submit Report</h2>
+
+<div style="
+    max-width:720px;
+    margin:0 auto;
+    background:rgba(255,255,255,0.05);
+    padding:22px;
+    border-radius:12px;
+">
+
+    <form method="post" enctype="multipart/form-data">
+
+        <label>Violator Name</label>
+        <input type="text" name="violator" placeholder="Enter violator's full name" required>
+
+        <label>Witness Name</label>
+        <input type="text" name="witness" placeholder="(Optional)">
+
+        <label>Violation</label>
+        <input type="text" name="violation" placeholder="Describe the violation" required>
+
+        <label>Location</label>
+        <input type="text" name="location" placeholder="Enter location" required>
+
+        <label>Date & Time (optional)</label>
+        <input type="datetime-local" name="date_time">
+
+        <label>Evidence (photo)</label>
+        <input type="file" name="evidence">
+
+        <div style="text-align:right;margin-top:12px;">
+            <button class="btn" type="submit">Submit Report</button>
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

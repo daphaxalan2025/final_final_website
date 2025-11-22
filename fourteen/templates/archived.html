@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 style="margin-top:0;">Archived Reports</h2>
+
+<div style="color:var(--text-muted);font-size:0.95rem;margin-bottom:12px;">
+    Total archived reports: {{ reports|length }}
+</div>
+
+<div class="table-responsive" style="overflow:auto;">
+    <table class="table" style="width:100%;border-collapse:collapse;">
+        <thead>
+            <tr>
+                <th style="min-width:80px;">ID</th>
+                <th style="min-width:120px;">Original Report ID</th>
+                <th style="min-width:140px;">Violator</th>
+                <th style="min-width:180px;">Violation</th>
+                <th style="min-width:160px;">Date & Time</th>
+                <th style="min-width:180px;">Evidence</th>
+                <th style="min-width:180px;">Punishment</th>
+                <th style="min-width:140px;">Status</th>
+                <th style="min-width:140px;">Condition</th>
+                <th style="min-width:160px;">Deleted At</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% if reports %}
+                {% for r in reports %}
+                <tr>
+                    <td>{{ r['id'] }}</td>
+                    <td>{{ r['original_report_id'] }}</td>
+                    <td>{{ r['violator_name'] }}</td>
+                    <td>{{ r['violation'] }}</td>
+                    <td>{{ r['datetime'] }}</td>
+                    <td>{{ r['evidence'] }}</td>
+                    <td>{{ r['punishment'] }}</td>
+
+                    <td>
+                        <span class="status-badge">
+                            {{ r['status']|capitalize }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="condition-badge">
+                            {{ r['condition']|capitalize }}
+                        </span>
+                    </td>
+
+                    <td>{{ r['deleted_at'] }}</td>
+                </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="10" style="text-align:center;color:var(--text-muted);padding:12px;">
+                        No archived reports.
+                    </td>
+                </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

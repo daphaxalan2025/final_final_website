@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}
+<h2>Log In</h2>
+<div style="max-width:540px;margin:0 auto;background:rgba(255,255,255,0.04);padding:18px;border-radius:8px;">
+  <form method="post">
+    <label>Email</label><input type="email" name="email" required>
+    <label>Password</label><input type="password" name="password" required>
+    <div style="text-align:right;margin-top:8px;"><button class="btn" type="submit">Log In</button></div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+.slideshow {
+  width: 100%;
+  max-width: 1100px;
+  height: 420px;          /* <<< FIXED HEIGHT */
+  margin: 0 auto 20px auto;
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #111;        /* avoids white flash during loading */
+}
+
+/* Images stacked */
+.slideshow img {
+  width: 100%;
+  height: 100%;            /* <<< match container height exactly */
+  object-fit: contain;     /* <<< keeps full image visible, no cropping */
+  position: absolute;
+  top: 0;
+  left: 100%;              /* start off-screen */
+  opacity: 0;
+  transition: all 1s ease;
+}
+
+/* Active image */
+.slideshow img.active {
+  left: 0;
+  opacity: 1;
+}
+
+/* Previous image sliding left */
+.slideshow img.prev {
+  left: -100%;
+  opacity: 0;
+}
+</style>
+
+<div style="max-width:1100px;margin:0 auto;">
+
+  <div class="slideshow">
+    <img class="active" src="{{ url_for('static', filename='slides/nosmoke.png') }}">
+    <img src="{{ url_for('static', filename='slides/load noise.png') }}">
+    <img src="{{ url_for('static', filename='slides/nocar.png') }}">
+    <img src="{{ url_for('static', filename='slides/ansi-z535-safety-sign-marking-260nw-2413355093.png') }}">
+  </div>
+
+  <div style="display:flex; justify-content:space-between; margin-top:20px;">
+    <a class="btn btn-primary" href="/submit">Submit Report</a>
+    <button id="show-guidelines" class="btn btn-success">Report Guidelines</button>
+  </div>
+
+  <!-- Guidelines section stays the same -->
+  <div id="guidelines-panel"
+       style="display:none; margin-top:20px; background:rgba(255,255,255,0.12); padding:18px; border-radius:10px;">
+    <h3 style="color:#e4c28b;margin-top:0;">Report Guidelines</h3>
+
+    <p style="color:var(--text-muted); margin-bottom:15px;">
+      To maintain transparency, accuracy, and fairness in addressing community concerns,
+      all residents are encouraged to report violations through the Dalhia&apos;s Violation
+      Report System. Please follow the steps and reminders below when submitting a report.
+    </p>
+
+    <h4 style="margin-top:10px;color:#e4c28b;">How to Submit a Violation Report</h4>
+    <ol style="color:var(--text-muted);">
+      <li>Log in to your verified resident account.</li>
+      <li>Navigate to the “Report Violation” page.</li>
+      <li>
+        Complete the Violation Report Form by providing accurate details, including:
+        <ul>
+          <li>Name of the complainant</li>
+          <li>Name of violator (if possible)</li>
+          <li>Name of witness (if possible)</li>
+          <li>Type of Violation</li>
+          <li>Location of Incident</li>
+          <li>Date and Time</li>
+          <li>Optional Photo or Evidence</li>
+        </ul>
+      </li>
+      <li>Review your entries carefully before submitting.</li>
+      <li>Click “Submit Report.”</li>
+    </ol>
+
+    <p style="color:var(--text-muted); margin-top:10px;">
+      Once submitted, your report will be automatically forwarded to the Admin for verification and review.
+    </p>
+
+    <h4 style="margin-top:15px;color:#e4c28b;">⚠️ Important Reminders ⚠️</h4>
+    <ul style="color:var(--text-muted);">
+      <li>Reports cannot be edited or updated after submission.</li>
+      <li>Double-check all information before submitting.</li>
+      <li>False or misleading reports may be subject to disciplinary action.</li>
+      <li>Each report will undergo Admin verification.</li>
+      <li>You can track your report history in your account page.</li>
+    </ul>
+
+  </div>
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  let slides = document.querySelectorAll('.slideshow img');
+  let index = 0;
+
+  setInterval(() => {
+    let current = slides[index];
+    current.classList.remove("active");
+    current.classList.add("prev");
+
+    index = (index + 1) % slides.length;
+
+    let next = slides[index];
+    next.classList.add("active");
+
+    setTimeout(() => current.classList.remove("prev"), 1000);
+
+  }, 4000);
+
+  const btn = document.getElementById("show-guidelines");
+  const panel = document.getElementById("guidelines-panel");
+
+  btn.addEventListener("click", () => {
+    panel.style.display = panel.style.display === "none" ? "block" : "none";
+  });
+
+});
+</script>
+
+{% endblock %}

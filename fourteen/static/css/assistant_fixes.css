@@ -1,0 +1,11 @@
+
+/* Added by assistant: archived table alignment and general UI tweaks */
+.archived-table td, .archived-table th { text-align: left; padding: 10px; vertical-align: middle; }
+#report-guidelines-panel { transition: all .2s ease; }
+#report-guidelines { margin-right: 10px; }
+#top-update { margin-left: 10px; }
+button#top-save, button#top-cancel { border-radius: 6px; padding: 6px 10px; }
+.comment-delete { margin-left: 8px; font-size: 0.9em; }
+.resolved-center img { display:block; margin: 0 auto; max-width: 220px; height: auto; }
+.resolved-center .details { text-align: center; margin-top: 10px; }
+select, select option { color: black; }

@@ -1,0 +1,6 @@
+
+/* Global assistant v2 styles */
+.guidelines-panel{animation:fadeIn .25s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.btn{border-radius:8px;padding:8px 12px;border:none;cursor:pointer}
+.table-responsive{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.02)); padding:10px; border-radius:8px;}

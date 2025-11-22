@@ -1,0 +1,93 @@
+<style>
+.status-badge, .condition-badge{background:#f3d1b0;color:#111;padding:6px 10px;border-radius:6px;display:inline-block;}
+.table-responsive table{width:100%;border-collapse:collapse;}
+.table-responsive td, .table-responsive th{padding:10px;border-bottom:1px solid rgba(255,255,255,0.03);}
+</style>
+
+{% extends "base.html" %}
+{% block content %}
+
+<h2 style="margin-top:0;">List of Reports</h2>
+
+<div style="display:flex;gap:12px;align-items:center;margin-bottom:12px;">
+    <form action="{{ url_for('download_csv') }}" method="get" style="margin:0;">
+        <button class="btn" type="submit">Download CSV</button>
+    </form>
+
+    <div style="color:var(--text-muted);font-size:0.95rem;">
+        Total reports: {{ reports|length }}
+    </div>
+</div>
+
+<div class="table-responsive" style="overflow:auto;">
+<table class="table">
+    <thead>
+        <tr>
+            <th>Violator</th>
+            <th>Witness</th>
+            <th>Violation</th>
+            <th>Location</th>
+            <th>Date & Time</th>
+            <th>Evidence</th>
+            <th>Punishment</th>
+            <th>Status</th>
+            <th>Condition</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for r in reports %}
+        <tr>
+            <td>{{ r['violator_name'] or 'N/A' }}</td>
+            <td>{{ r['witness_name'] or 'N/A' }}</td>
+            <td>{{ r['violation'] or 'N/A' }}</td>
+            <td>{{ r['location'] or 'N/A' }}</td>
+            <td>{{ r['datetime'] or 'N/A' }}</td>
+
+            <td>
+                {% if r['evidence'] %}
+                    <a href="{{ url_for('uploaded_file', filename=r['evidence']) }}" target="_blank">
+                        <img src="{{ url_for('uploaded_file', filename=r['evidence']) }}" style="max-width:120px;border-radius:6px;">
+                    </a>
+                {% else %}
+                    <span style="color:var(--text-muted)">None</span>
+                {% endif %}
+            </td>
+
+            <td>
+                <form method="post" action="{{ url_for('update_punishment', report_id=r['id']) }}" style="display:flex;gap:6px;">
+                    <input type="text" name="punishment" value="{{ r.punishment or '' }}" style="width:160px;padding:6px;">
+                    <button class="btn-small" type="submit">Save</button>
+                </form>
+            </td>
+
+            <td>
+                <form method="post" action="{{ url_for('update_status') }}" style="display:flex;gap:6px;">
+                    <input type="hidden" name="report_id" value="{{ r.id }}">
+                    <select name="status" style="padding:6px;">
+                        <option value="pending"  {% if r.status=='pending' %}selected{% endif %}>Pending</option>
+                        <option value="ongoing"  {% if r.status=='ongoing' %}selected{% endif %}>Ongoing</option>
+                        <option value="done"     {% if r.status=='done' %}selected{% endif %}>Done</option>
+                    </select>
+                    <button class="btn-small" type="submit">Update</button>
+                </form>
+            </td>
+
+            <td>
+                <form method="post" action="{{ url_for('update_condition') }}" style="display:flex;gap:6px;">
+                    <input type="hidden" name="report_id" value="{{ r.id }}">
+                    <select name="condition" style="padding:6px;">
+                        <option value="active"   {% if r.condition=='active' %}selected{% endif %}>Active</option>
+                        <option value="archived" {% if r.condition=='archived' %}selected{% endif %}>Archive</option>
+                    </select>
+                    <button class="btn-small" type="submit">Save</button>
+                </form>
+            </td>
+
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+
+{% endblock %}

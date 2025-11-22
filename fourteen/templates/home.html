@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block content %}
+<div style="max-width:1200px;margin:30px auto;padding:24px;background:rgba(0,0,0,0.18);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,0.4)">
+  <div style="max-width:900px;margin:0 auto;padding:36px;text-align:center;background:rgba(255,255,255,0.12);border-radius:14px;border:1px solid rgba(255,255,255,0.06)">
+    <h1 style="font-size:2.1rem;margin-bottom:8px;color:#e4c28b">Welcome to Dalhia's Home Violation Report</h1>
+    <p style="max-width:760px;margin:0 auto 18px;color:var(--text-muted);line-height:1.6">Promoting Accountability and Order Within the Community. Dalhia's Violation Report is an official online platform designed to uphold peace, discipline, and transparency within the subdivision. It enables residents to securely report community violations and track their status.</p>
+    <div style="margin-top:18px" class="home-buttons">
+      <a class="btn" href="{{ url_for('login') }}">Log In</a>
+      <a class="btn" href="{{ url_for('register') }}">Register</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

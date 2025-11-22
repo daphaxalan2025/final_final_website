@@ -1,0 +1,92 @@
+<style>
+.resolved-card {
+    background: rgba(255,255,255,0.05);
+    padding: 28px;
+    border-radius: 14px;
+    width: 70%;
+    margin: 18px auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.resolved-image {
+    width: 100%;
+    max-width: 520px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+}
+
+.resolved-meta {
+    width: 100%;
+    text-align: center;
+    color: var(--text-light);
+    margin-bottom: 18px;
+}
+
+.comment-form {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+}
+
+.comment-text {
+    flex: 1;
+    min-height: 80px;
+    border-radius: 10px;
+    padding: 12px;
+    background: rgba(255,255,255,0.06);
+    color: var(--text-light);
+    border: none;
+}
+
+.comment-list {
+    width: 100%;
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.comment-item {
+    background: rgba(255,255,255,0.04);
+    padding: 12px;
+    border-radius: 8px;
+}
+</style>
+
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Resolved Cases</h2>
+
+{% for p in posts %}
+<div class="resolved-card">
+
+    <img class="resolved-image" src="{{ url_for('uploaded_file', filename=p['violator_pic']) }}">
+
+    <div class="resolved-meta">
+        <strong style="color:#e4c28b; font-size:20px;">{{ p['violator_name'] }}</strong>
+        <div style="color:var(--text-muted); margin-top:6px;">{{ p['violation'] }}</div>
+        <div style="margin-top:8px; font-size:16px;">Punishment: {{ p['punishment'] }}</div>
+    </div>
+
+    <form action="{{ url_for('add_comment') }}" method="post" class="comment-form">
+        <input type="hidden" name="report_id" value="{{ p['report_id'] }}">
+        <textarea class="comment-text" name="comment" placeholder="Add a comment..."></textarea>
+        <button class="btn" type="submit">Comment</button>
+    </form>
+
+    <div class="comment-list">
+        {% for c in p.comments %}
+        <div class="comment-item">
+            <strong>{{ c.username }}</strong><br>
+            {{ c.text }}
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+{% endfor %}
+
+{% endblock %}
